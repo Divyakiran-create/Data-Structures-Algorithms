@@ -1,8 +1,10 @@
 class Solution:
-    def containsDuplicate(self, nums):
-        nums.sort()
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        hashset = set()
 
-        for i in range(len(nums)-1):
-            if nums[i] == nums[i+1]:
+        for n in nums:
+            if n in hashset:
                 return True
-        return False        
+            hashset.add(n)
+        
+        return False
